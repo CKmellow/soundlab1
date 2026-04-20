@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>OBSIDIAN | Sonic Interface</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700;900&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <link rel="stylesheet" href="style.css"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "secondary-fixed-dim": "#3cd7ff",
+                        "on-primary-fixed": "#001a41",
+                        "secondary-fixed": "#b4ebff",
+                        "on-tertiary": "#002c70",
+                        "outline-variant": "#414754",
+                        "tertiary-container": "#608df4",
+                        "secondary": "#a2e7ff",
+                        "on-secondary-container": "#005669",
+                        "inverse-primary": "#005bc0",
+                        "primary-fixed": "#d8e2ff",
+                        "on-secondary": "#003642",
+                        "on-primary-fixed-variant": "#004493",
+                        "primary": "#adc7ff",
+                        "on-error": "#690005",
+                        "background": "#101418",
+                        "error": "#ffb4ab",
+                        "on-surface": "#e0e3e8",
+                        "on-tertiary-fixed-variant": "#00419e",
+                        "on-primary": "#002e68",
+                        "on-secondary-fixed-variant": "#004e5f",
+                        "inverse-on-surface": "#2d3135",
+                        "surface": "#101418",
+                        "surface-container-high": "#262a2f",
+                        "surface-dim": "#101418",
+                        "on-primary-container": "#00285b",
+                        "tertiary": "#b1c5ff",
+                        "surface-container-lowest": "#0a0f13",
+                        "outline": "#8b90a0",
+                        "on-error-container": "#ffdad6",
+                        "tertiary-fixed-dim": "#b1c5ff",
+                        "surface-container": "#1c2024",
+                        "on-tertiary-container": "#002663",
+                        "surface-tint": "#adc7ff",
+                        "primary-fixed-dim": "#adc7ff",
+                        "surface-bright": "#353a3e",
+                        "primary-container": "#4a8eff",
+                        "on-background": "#e0e3e8",
+                        "on-tertiary-fixed": "#001946",
+                        "surface-container-highest": "#31353a",
+                        "surface-container-low": "#181c20",
+                        "surface-variant": "#31353a",
+                        "secondary-container": "#00d2fd",
+                        "error-container": "#93000a",
+                        "on-surface-variant": "#c1c6d7",
+                        "inverse-surface": "#e0e3e8",
+                        "tertiary-fixed": "#dae2ff",
+                        "on-secondary-fixed": "#001f27"
+                    },
+                    fontFamily: {
+                        headline: ["Space Grotesk"],
+                        body: ["Space Grotesk"],
+                        label: ["Space Grotesk"]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background text-on-surface">
+
+    <audio id="audio-player"></audio>
+
+    <header class="fixed top-0 w-full z-50 bg-gradient-to-b from-[#101418] to-transparent shadow-none h-16 min-h-0">
+        <div class="flex justify-between items-center px-6 py-2 w-full h-full">
+            <div class="text-2xl font-black tracking-tighter text-[#adc7ff] font-['Space_Grotesk'] uppercase">
+                OBSIDIAN
+            </div>
+            <nav class="hidden md:flex items-center space-x-12">
+                <a class="font-['Space_Grotesk'] tracking-tight uppercase transition-all duration-300 text-[#4a8eff] border-b-2 border-[#4a8eff] pb-1" href="#">Explore</a>
+                <a class="font-['Space_Grotesk'] tracking-tight uppercase transition-all duration-300 text-slate-500 hover:text-slate-300" href="#">Library</a>
+                <a class="font-['Space_Grotesk'] tracking-tight uppercase transition-all duration-300 text-slate-500 hover:text-slate-300" href="#">Radio</a>
+            </nav>
+            <div class="flex items-center space-x-4">
+                <div class="h-10 w-10 ml-2 rounded-full bg-surface-container-highest border border-outline-variant/20 overflow-hidden">
+                    <img alt="User profile" src="https://images.unsplash.com/photo-1511367461989-f85a21fda167?auto=format&fit=facearea&w=80&h=80&q=80"/>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-1 flex items-center justify-center px-2 pt-20 pb-24 min-h-0 h-[calc(100vh-7rem)]">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 w-full max-w-7xl items-center min-h-0">
+            
+            <div class="lg:col-span-3 space-y-4 min-h-0">
+                <div>
+                    <span class="text-secondary-fixed-dim text-xs font-bold tracking-[0.2em] uppercase block mb-2">Currently Streaming</span>
+                    <h2 class="text-4xl font-black text-on-surface tracking-tighter leading-none mb-2">High Fidelity Audio</h2>
+                    <p class="text-on-surface-variant text-sm font-light leading-relaxed">Experience lossless spatial audio engineered for the modern listener.</p>
+                </div>
+                <div class="space-y-4">
+                    <label class="flex items-center gap-4 group cursor-pointer">
+                        <div class="w-12 h-12 bg-surface-container-high rounded-lg flex items-center justify-center group-hover:bg-primary-container transition-colors">
+                            <span class="material-symbols-outlined text-primary group-hover:text-on-primary-container">upload_file</span>
+                        </div>
+                        <div>
+                            <span class="text-on-surface font-medium block">Upload Local Music</span>
+                            <span class="text-on-surface-variant text-xs">Add files to queue</span>
+                        </div>
+                        <input type="file" id="local-upload" accept="audio/*" class="hidden">
+                    </label>
+                    <div id="skip-bwd-btn" class="flex items-center gap-4 group cursor-pointer">
+                        <div class="w-12 h-12 bg-surface-container-high rounded-lg flex items-center justify-center group-hover:bg-primary-container transition-colors">
+                            <span class="material-symbols-outlined text-primary group-hover:text-on-primary-container">replay_10</span>
+                        </div>
+                        <div>
+                            <span class="text-on-surface font-medium block">Skip Backward</span>
+                            <span class="text-on-surface-variant text-xs">-10 Seconds</span>
+                        </div>
+                    </div>
+                    <div id="skip-fwd-btn" class="flex items-center gap-4 group cursor-pointer">
+                        <div class="w-12 h-12 bg-surface-container-high rounded-lg flex items-center justify-center group-hover:bg-primary-container transition-colors">
+                            <span class="material-symbols-outlined text-primary group-hover:text-on-primary-container">forward_10</span>
+                        </div>
+                        <div>
+                            <span class="text-on-surface font-medium block">Skip Forward</span>
+                            <span class="text-on-surface-variant text-xs">+10 Seconds</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lg:col-span-6 flex flex-col items-center justify-center relative min-h-0">
+                <div class="absolute w-[320px] h-[320px] md:w-[400px] md:h-[400px] bg-primary/5 rounded-full blur-[80px]"></div>
+                <div class="relative w-64 h-64 md:w-[320px] md:h-[320px] flex items-center justify-center">
+                    <svg class="absolute inset-0 w-full h-full -rotate-90 transform" viewBox="0 0 100 100">
+                        <circle class="text-surface-container-highest" cx="50" cy="50" fill="none" r="48" stroke="currentColor" stroke-width="1.5"></circle>
+                        <circle id="progress-ring" class="text-primary progress-ring-glow transition-all duration-200" cx="50" cy="50" fill="none" r="48" stroke="currentColor" stroke-dasharray="301.59" stroke-dashoffset="301.59" stroke-linecap="round" stroke-width="2.5"></circle>
+                    </svg>
+                    
+                    <div class="relative w-[85%] h-[85%] rounded-full overflow-hidden border-8 border-background z-10 shadow-2xl">
+                        <img id="main-cover" alt="Album Art" class="w-full h-full object-cover" src="https://via.placeholder.com/400/101418/adc7ff?text=Loading"/>
+                        <div class="absolute inset-0 bg-black/20 transition-all"></div>
+                    </div>
+                    
+                    <div class="absolute bottom-[-2rem] left-0 right-0 flex justify-between font-label text-[10px] tracking-widest text-primary font-bold px-4">
+                        <span id="current-time-display">00:00</span>
+                        <span id="total-time-display">00:00</span>
+                    </div>
+                </div>
+                
+                <div class="text-center mt-6">
+                    <h1 id="main-title" class="text-5xl font-black text-on-surface tracking-tighter mb-1">Loading...</h1>
+                    <p class="text-xl font-medium text-primary-container tracking-wide flex items-center justify-center gap-2">
+                        <span id="main-artist">Artist</span>
+                    </p>
+                </div>
+            </div>
+
+            <div class="lg:col-span-3 h-[340px] flex flex-col glass-panel rounded-2xl p-4 border-0 min-h-0">
+                <div class="flex items-center justify-between mb-8">
+                    <h3 class="font-headline font-bold text-lg tracking-tight">Up Next</h3>
+                    <span id="queue-count" class="text-primary-container text-xs font-bold px-2 py-1 bg-primary-container/10 rounded">0 Tracks</span>
+                </div>
+                <div id="playlist-container" class="flex-1 space-y-4 overflow-y-auto pr-2 custom-scrollbar">
+                    </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="fixed bottom-0 w-full z-50 h-16 bg-[#181c20]/90 backdrop-blur-3xl shadow-[0_-10px_40px_rgba(0,0,0,0.5)] border-t border-white/5 min-h-0">
+        <div class="flex justify-between items-center px-6 w-full h-full">
+            
+            <div class="flex items-center gap-4 w-1/4">
+                <div class="text-left">
+                    <p class="text-[10px] tracking-widest uppercase text-slate-500">Audio Engine</p>
+                    <p class="text-xs font-bold text-[#adc7ff]">Web Audio API</p>
+                </div>
+            </div>
+
+            <div class="flex items-center justify-center space-x-12">
+                <div id="prev-btn" class="cursor-pointer active:opacity-70 group">
+                    <span class="material-symbols-outlined text-slate-500 hover:text-[#adc7ff] transition-colors duration-200 text-3xl">skip_previous</span>
+                </div>
+                <div id="play-pause-btn" class="cursor-pointer active:opacity-70 group transform scale-110">
+                    <div class="w-14 h-14 bg-primary-container rounded-full flex items-center justify-center shadow-lg shadow-primary-container/20 hover:scale-105 transition-transform">
+                        <span id="play-icon" class="material-symbols-outlined text-on-primary-container text-3xl" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+                    </div>
+                </div>
+                <div id="next-btn" class="cursor-pointer active:opacity-70 group">
+                    <span class="material-symbols-outlined text-slate-500 hover:text-[#adc7ff] transition-colors duration-200 text-3xl">skip_next</span>
+                </div>
+            </div>
+
+            <div class="flex items-center justify-end space-x-4 w-1/4">
+                <button id="speed-btn" class="text-xs font-bold text-slate-500 hover:text-[#adc7ff] transition-colors border border-slate-700 px-3 py-1.5 rounded-lg flex items-center gap-1" title="Playback Speed">
+                    <span class="material-symbols-outlined text-base">speed</span>
+                    <span id="speed-label">1.0x</span>
+                </button>
+                <button id="loop-btn" class="hover:bg-[#262a2f] transition-all duration-300 p-2 rounded-full active:scale-95" title="Loop">
+                    <span id="loop-icon" class="material-symbols-outlined text-slate-500">repeat</span>
+                </button>
+                <span id="mute-btn" class="material-symbols-outlined text-slate-500 hover:text-[#adc7ff] transition-colors duration-200 cursor-pointer">volume_up</span>
+                <div class="w-32 flex items-center">
+                    <input type="range" id="volume-slider" min="0" max="1" step="0.01" value="0.7">
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
